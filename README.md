@@ -25,7 +25,7 @@ and lets you check new emails.
 3. **APIs & Services → OAuth consent screen** (now called "Google Auth Platform") → set up as **External**, add your own email under **Test users** (Audience tab).
 4. **APIs & Services → Credentials → Create Credentials → OAuth Client ID** → Application type: **Web application**.
 5. Under **Authorized redirect URIs**, add exactly:
-   `http://localhost:8000/oauth/callback.php`
+   `http://localhost/gmail_spam_classifier/oauth/callback.php`
    (change host/port to match wherever you actually run this)
 6. Copy the **Client ID** and **Client Secret**.
 
@@ -34,7 +34,7 @@ Open `includes/config.php` and fill in your Google credentials:
 ```php
 define('GOOGLE_CLIENT_ID', 'YOUR_CLIENT_ID.apps.googleusercontent.com');
 define('GOOGLE_CLIENT_SECRET', 'YOUR_CLIENT_SECRET');
-define('GOOGLE_REDIRECT_URI', 'http://localhost:8000/oauth/callback.php');
+define('GOOGLE_REDIRECT_URI', 'http://localhost/gmail_spam_classifier/oauth/callback.php');
 ```
 The MySQL connection settings are in the same file — the defaults already match a stock XAMPP/WAMP setup, so you usually don't need to touch these unless your setup differs:
 ```php
@@ -51,9 +51,9 @@ Start MySQL from your XAMPP/WAMP/MAMP control panel (or `sudo service mysql star
 ### 4. Run it
 No Composer, no npm — just PHP's built-in server:
 ```bash
-php -S localhost:8000
+php -S localhost:80
 ```
-Then open **http://localhost:8000** in your browser.
+Then open **http://localhost/spam_classifier/** in your browser.
 
 ## How to use
 1. Click **Connect Gmail to begin** → log in with Google → approve access. Your Gmail address (the part before `@gmail.com`) then shows in the top-right navbar so you always know which account is connected.
